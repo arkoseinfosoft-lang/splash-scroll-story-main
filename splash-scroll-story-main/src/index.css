@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aqua Sprinkle Design System - Premium Glacier Water Brand */
+
+@layer base {
+  :root {
+    /* Core Colors - Glacier Blue Theme */
+    --background: 198 40% 97%;
+    --foreground: 205 35% 12%;
+
+    --card: 198 35% 98%;
+    --card-foreground: 205 35% 12%;
+
+    --popover: 198 35% 98%;
+    --popover-foreground: 205 35% 12%;
+
+    /* Primary - Deep Glacier Blue */
+    --primary: 200 80% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Icy Mist */
+    --secondary: 198 45% 92%;
+    --secondary-foreground: 205 35% 18%;
+
+    /* Muted - Soft Glacier */
+    --muted: 198 30% 90%;
+    --muted-foreground: 205 25% 40%;
+
+    /* Accent - Crystal Ice */
+    --accent: 195 55% 88%;
+    --accent-foreground: 200 80% 35%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 198 35% 85%;
+    --input: 198 35% 85%;
+    --ring: 200 80% 42%;
+
+    --radius: 0.5rem;
+
+    /* Custom Glacier Tokens */
+    --glacier-deep: 200 80% 42%;
+    --glacier-light: 195 65% 82%;
+    --glacier-mist: 198 40% 95%;
+    --glacier-crystal: 195 50% 90%;
+    --glacier-wave: 198 55% 72%;
+    --glacier-ice: 198 60% 96%;
+    --glacier-frost: 200 45% 88%;
+    
+    /* Text visibility tokens */
+    --text-hero: 205 35% 15%;
+    --text-hero-sub: 205 25% 35%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(198 50% 96%) 0%, hsl(195 55% 92%) 50%, hsl(198 45% 94%) 100%);
+    --gradient-mist: linear-gradient(180deg, hsl(198 40% 97% / 0) 0%, hsl(198 40% 97%) 100%);
+    --gradient-glacier: linear-gradient(135deg, hsl(195 65% 90%) 0%, hsl(200 70% 85% / 0.5) 50%, hsl(198 50% 95%) 100%);
+    --gradient-ice: linear-gradient(180deg, hsl(198 60% 96%) 0%, hsl(195 50% 90%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(200 80% 42% / 0.1);
+    --shadow-float: 0 10px 40px hsl(200 80% 42% / 0.15);
+    --shadow-glow: 0 0 60px hsl(195 65% 82% / 0.4);
+    
+    /* Typography */
+    --font-display: 'Inter', system-ui, sans-serif;
+    --letter-spacing-wide: 0.2em;
+    --letter-spacing-wider: 0.35em;
+
+    --sidebar-background: 198 40% 97%;
+    --sidebar-foreground: 205 35% 25%;
+    --sidebar-primary: 200 80% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 195 55% 88%;
+    --sidebar-accent-foreground: 200 80% 35%;
+    --sidebar-border: 198 35% 85%;
+    --sidebar-ring: 200 80% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .text-display {
+    @apply uppercase tracking-[0.2em] font-medium;
+    text-shadow: 0 2px 10px hsl(200 80% 42% / 0.1);
+  }
+
+  .text-display-wide {
+    @apply uppercase tracking-[0.35em] font-semibold;
+    text-shadow: 0 2px 15px hsl(200 80% 42% / 0.15);
+  }
+
+  .text-hero-main {
+    @apply text-[hsl(205,35%,15%)] font-bold;
+    text-shadow: 
+      0 2px 20px hsl(198 50% 95% / 0.8),
+      0 4px 40px hsl(200 80% 42% / 0.2);
+  }
+
+  .text-hero-sub {
+    @apply text-[hsl(205,25%,35%)] font-medium;
+    text-shadow: 0 2px 10px hsl(198 50% 95% / 0.6);
+  }
+
+  .divider-thin {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.4), transparent);
+  }
+
+  .divider-glow {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.6), transparent);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-mist {
+    background: var(--gradient-mist);
+  }
+
+  .gradient-glacier {
+    background: var(--gradient-glacier);
+  }
+
+  .gradient-ice {
+    background: var(--gradient-ice);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-float {
+    box-shadow: var(--shadow-float);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glass-panel {
+    @apply backdrop-blur-md;
+    background: hsl(198 50% 98% / 0.7);
+    border: 1px solid hsl(var(--primary) / 0.1);
+  }
+
+  .frost-overlay {
+    background: radial-gradient(ellipse at center, hsl(198 60% 96% / 0.3) 0%, transparent 70%);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-slow {
+    animation: fade-in-slow 1.2s ease-out forwards;
+  }
+
+  .animate-water-flow {
+    animation: water-flow 4s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 4s ease-in-out infinite;
+  }
+
+  .animate-glacier-glow {
+    animation: glacier-glow 5s ease-in-out infinite;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in-slow {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes water-flow {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-15px) scale(1.02);
+    }
+  }
+
+  @keyframes shimmer {
+    0%, 100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    33% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+    66% {
+      transform: translateY(-5px) rotate(-1deg);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes glacier-glow {
+    0%, 100% {
+      box-shadow: 0 0 30px hsl(195 65% 82% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 60px hsl(195 65% 82% / 0.5);
+    }
+  }
+}
